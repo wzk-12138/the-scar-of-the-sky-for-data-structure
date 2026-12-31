@@ -6,12 +6,24 @@
 
 /* 01 封面选章，建立双向循环链表 */
 int init_cover(ChapterMenu *menu, const int order[], int n) {
-    return -2;
+    if (!menu || n < 0 || n > CHAPTERS || (n > 0 && !order)) return -1;
+    menu->current = NULL;
+    for (int i = 0; i < n; ++i) {
+        Chapter *node = &menu->nodes[order[i]];
+        node->id = order[i];
+        node->prev = &menu->nodes[order[(i + n - 1) % n]];
+        node->next = &menu->nodes[order[(i + 1) % n]];
+    }
+    if (n == 0) return -1;
+    menu->current = &menu->nodes[order[0]];
+    return order[0];
 }
 
 /* 01 封面选章，响应左右方向键 */
 int move_cover(ChapterMenu *menu, RingOp direction) {
-    return -2;
+    if (!menu || !menu->current) return -1;
+    menu->current = direction == LEFT ? menu->current->prev : menu->current->next;
+    return menu->current->id;
 }
 
 /* 02 初得宝物。带头结点的单链表，先查找，再决定合并还是尾插。 */
