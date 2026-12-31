@@ -5,7 +5,14 @@
 
 /* 08 听天由命。请自行实现 Fisher–Yates 洗牌。 */
 void shuffle(int arr[], int n) {
-    /* TODO 使用 rand()，在原数组中打乱竹签。 */
+    if (!arr || n <= 1) return;
+    for (int count = n; count >= 2; --count) {
+        int idx = rand() % count;
+        int last = count - 1;
+        int tmp = arr[idx];
+        arr[idx] = arr[last];
+        arr[last] = tmp;
+    }
 }
 
 /* 13 谁在前面 */
